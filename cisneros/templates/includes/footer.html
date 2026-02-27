@@ -1,0 +1,82 @@
+<footer class="footer pt-5 pb-3">
+  <div class="container">
+
+    <div class="row text-center justify-content-center">
+
+      <!-- COLUMNA 1 -->
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-title">La Estación Digital</h5>
+        <p class="footer-description">
+          Plataforma digital que impulsa y visibiliza los negocios de
+          Cisneros, Antioquia.
+        </p>
+      </div>
+
+      <!-- COLUMNA 2 -->
+      <div class="col-md-4 mb-4">
+        <h6 class="footer-subtitle">Enlaces rápidos</h6>
+        <ul class="footer-links list-unstyled">
+          <li><a href="{% url 'negocio_app:inicio' %}">Inicio</a></li>
+          <li><a href="{% url 'user_app:suscribirse' %}">Suscríbete</a></li>
+          <li><a href="{% url 'contacto_app:acercade' %}">Acerca de</a></li>
+          <li><a href="{% url 'contacto_app:contacto' %}">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- COLUMNA 3 -->
+      <div class="col-md-4 mb-4 text-center">
+
+        <h6 class="footer-subtitle">Síguenos</h6>
+
+        <div class="social-icons mt-3">
+
+          <a href="https://wa.me/573001647451"
+             target="_blank"
+             class="social-icon whatsapp"
+             aria-label="WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+          </a>
+
+          <a href="https://www.facebook.com/share/14Z313C9P85/"
+             target="_blank"
+             class="social-icon facebook"
+             aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>          
+
+          <a href="https://www.instagram.com/estaciondigitalantioquia/"
+            target="_blank"
+            class="social-icon instagram"
+            aria-label="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
+
+          <a href="https://www.youtube.com/channel/UC8IAAzr-SJMMSD0YMCTswSA"
+            target="_blank"
+            class="social-icon youtube"
+            aria-label="YouTube">
+            <i class="bi bi-youtube"></i>
+          </a>
+
+          <a href="https://x.com/tu_usuario"
+             target="_blank"
+             class="social-icon x"
+             aria-label="X">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="text-center footer-bottom">
+      © {{ now|date:"Y" }} La Estación Digital.
+      Todos los derechos reservados.
+    </div>
+
+  </div>
+</footer>

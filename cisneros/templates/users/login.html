@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="login-container">
+
+    <div class="login-card shadow">
+
+        <h2 class="text-center mb-4 fw-bold">Iniciar Sesión</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- ERRORES GENERALES -->
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- EMAIL -->
+            <div class="mb-3">
+                <label class="form-label">Correo Electrónico</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <div class="text-danger small">
+                        {{ form.email.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                {{ form.password }}
+                {% if form.password.errors %}
+                    <div class="text-danger small">
+                        {{ form.password.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- BOTÓN -->
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-login">
+                    Ingresar
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}

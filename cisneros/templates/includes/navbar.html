@@ -1,0 +1,154 @@
+{% load static %}
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark px-0">
+    <div class="container-fluid d-flex align-items-center">
+
+        <!-- LOGO + NOMBRE -->
+        <a class="navbar-brand d-flex align-items-center flex-nowrap"
+           href="{% url 'negocio_app:inicio' %}">
+
+            <img src="{% static 'img/logo.jpeg' %}"
+                 alt="Logo La Estación Digital"
+                 class="navbar-logo me-2">
+
+            <span class="fw-bold navbar-title">
+                La Estación Digital
+            </span>
+        </a>
+
+        <!-- BOTÓN MOBILE -->
+        <button class="navbar-toggler ms-auto"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- MENÚ -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'negocio_app:inicio' %}">
+                        Inicio
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'user_app:suscribirse' %}">
+                        Suscríbete
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'contacto_app:contacto' %}">
+                        Contáctanos
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'contacto_app:acercade' %}">
+                        Acerca de
+                    </a>
+                </li>
+
+                <!-- Dropdown Categorías -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown">
+                        Categorías
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        {% for categoria in categorias_menu %}
+                        <li>
+                            <a class="dropdown-item text-center"
+                               href="{% url 'negocio_app:negocios_por_categoria' categoria.slug %}">
+                                {{ categoria.nombre }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </li>
+
+                {% if user.is_authenticated %}
+                    <li class="nav-item dropdown ms-lg-3">
+                        <a class="nav-link dropdown-toggle"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown">
+                            {{ user.nombres }} {{ user.apellidos }}
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end text-center">
+
+                            {% if user.is_staff %}
+                                <li>
+                                    <a class="dropdown-item" href="/admin/">
+                                        Ir al Admin
+                                    </a>
+                                </li>
+
+                                <li><hr class="dropdown-divider"></li>
+
+                                <li>
+                                    <a class="dropdown-item text-primary fw-semibold" 
+                                        href="{% url 'user_app:nueva_contrasena' %}">
+                                        Cambiar Contraseña
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            {% if user.rol == 'suscriptor' %}
+                                <li>
+                                    <a class="dropdown-item text-primary fw-semibold" 
+                                        href="{% url 'user_app:nueva_contrasena' %}">
+                                        Cambiar Contraseña
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            {% if user.is_superuser %}
+                                <li>
+                                    <a class="dropdown-item text-primary fw-semibold"
+                                       href="{% url 'user_app:nuevo_usuario' %}">
+                                        Crear Usuario
+                                    </a>
+                                </li>
+                            {% endif %}
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <a class="dropdown-item text-danger"
+                                   href="{% url 'user_app:logout' %}">
+                                    Cerrar sesión
+                                </a>
+                            </li>                                
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item ms-lg-3">
+                        <a class="nav-link btn btn-outline-light px-3"
+                           href="{% url 'user_app:login' %}">
+                            Iniciar sesión
+                        </a>
+                    </li>
+                {% endif %}
+                
+                
+            </ul>
+        </div>
+
+    </div>
+</nav>

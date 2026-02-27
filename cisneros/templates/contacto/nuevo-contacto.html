@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contáctanos{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card contacto-card shadow">
+                <div class="card-body p-4">
+
+                    
+                    <h2 class="text-center contacto-titulo mb-4">
+                        Contáctanos
+                    </h2>
+
+                    <p class="text-center text-muted mb-4">
+                        ¿Tienes alguna pregunta, sugerencia o necesitas información?
+                        Escríbenos y te responderemos lo antes posible.
+                    </p>
+
+                    <form method="POST" novalidate>
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <!-- Nombre -->
+                        <div class="mb-3">
+                            <label class="form-label">Nombre completo</label>
+                            {{ form.nombre }}
+                            {% if form.nombre.errors %}
+                                <div class="error-text">
+                                    {{ form.nombre.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label">Correo electrónico</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <div class="error-text">
+                                    {{ form.email.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Teléfono -->
+                        <div class="mb-3">
+                            <label class="form-label">Teléfono (Opcional)</label>
+                            {{ form.telefono }}
+                            {% if form.telefono.errors %}
+                                <div class="error-text">
+                                    {{ form.telefono.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Tipo de mensaje -->
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de mensaje</label>
+                            {{ form.tipo_mensaje }}
+                            {% if form.tipo_mensaje.errors %}
+                                <div class="error-text">
+                                    {{ form.tipo_mensaje.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Asunto -->
+                        <div class="mb-3">
+                            <label class="form-label">Asunto</label>
+                            {{ form.asunto }}
+                            {% if form.asunto.errors %}
+                                <div class="error-text">
+                                    {{ form.asunto.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Mensaje -->
+                        <div class="mb-4">
+                            <label class="form-label">Mensaje</label>
+                            {{ form.mensaje }}
+                            {% if form.mensaje.errors %}
+                                <div class="error-text">
+                                    {{ form.mensaje.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn btn-principal w-100">
+                            Enviar Mensaje
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

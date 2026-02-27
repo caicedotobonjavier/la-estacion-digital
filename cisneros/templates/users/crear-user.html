@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Crear Usuario{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+
+            <div class="card usuario-card shadow">
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-4 usuario-titulo">
+                        Crear Nuevo Usuario
+                    </h2>
+
+                    <form method="POST" novalidate>
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label">Correo electrónico</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <div class="error-text">
+                                    {{ form.email.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Nombres -->
+                        <div class="mb-3">
+                            <label class="form-label">Nombres</label>
+                            {{ form.nombres }}
+                            {% if form.nombres.errors %}
+                                <div class="error-text">
+                                    {{ form.nombres.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Apellidos -->
+                        <div class="mb-3">
+                            <label class="form-label">Apellidos</label>
+                            {{ form.apellidos }}
+                            {% if form.apellidos.errors %}
+                                <div class="error-text">
+                                    {{ form.apellidos.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Contraseña -->
+                        <div class="mb-3">
+                            <label class="form-label">Contraseña</label>
+                            {{ form.password }}
+                            {% if form.password.errors %}
+                                <div class="error-text">
+                                    {{ form.password.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Confirmar -->
+                        <div class="mb-4">
+                            <label class="form-label">Confirmar Contraseña</label>
+                            {{ form.confirmar_password }}
+                            {% if form.confirmar_password.errors %}
+                                <div class="error-text">
+                                    {{ form.confirmar_password.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn btn-principal w-100">
+                            Crear Usuario
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

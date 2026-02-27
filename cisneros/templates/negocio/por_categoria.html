@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <h2 class="text-center mb-3 fw-bold">
+        {{ categoria.nombre }}
+    </h2>
+    <hr class="w-25 mx-auto">
+
+    <div class="row">
+
+        {% for negocio in negocios %}
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100">
+
+                {% if negocio.fotos.first %}
+                <a href="{% url 'negocio_app:detalle_negocio' negocio.slug %}">
+                    <img src="{{ negocio.fotos.first.imagen.url }}" 
+                        class="card-img-top negocio-img">
+                </a>
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h5 class="card-title text-center">
+                        <a href="{% url 'negocio_app:detalle_negocio' negocio.slug %}" 
+                        class="fw-bold negocio-link">
+                            {{ negocio.nombre }}
+                        </a>
+                    </h5>
+
+                    <p class="text-muted small">
+                        {{ negocio.descripcion|safe|truncatewords:30 }}
+                    </p>
+
+                    <!-- VISITAS -->
+                    <div class="d-flex justify-content-center mt-3">
+                        <div class="visitas-badge">
+                            <i class="bi bi-eye"></i>
+                            <span>{{ negocio.visitas }}</span>
+                            <small>vistas</small>
+                        </div>
+                    </div>
+
+
+                    <!-- CALIFICACIÓN -->
+                    {% if negocio.promedio_calificacion %}
+                    <div class="rating-box text-center mt-2">
+
+                        <div class="rating-stars">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= negocio.promedio_entero %}
+                                    <span class="star-filled">★</span>
+                                {% else %}
+                                    <span class="star-empty">★</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        <small class="rating-text">
+                            {{ negocio.promedio_calificacion }} 
+                            ({{ negocio.total_resenas }} reseñas)
+                        </small>
+
+                    </div>
+                    {% else %}
+                    <div class="rating-box text-center mt-2">
+                        <small class="text-muted">Sin reseñas</small>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+        {% empty %}
+        <p>No hay negocios en esta categoría.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+{% endblock %}

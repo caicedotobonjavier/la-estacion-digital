@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Cambiar Contraseña{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow border-0 cambiar-card">
+                <div class="card-body p-4">
+
+                    <h3 class="text-center fw-bold mb-4">
+                        <i class="bi bi-shield-lock"></i> Seguridad de Cuenta
+                    </h3>
+
+                    <!-- Mensaje de requisitos de contraseña -->
+                    <div class="alert alert-warning text-center mb-4 small">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <strong>Requisitos de seguridad:</strong> La nueva contraseña debe tener al menos 
+                        <strong>8 caracteres</strong>. Para mayor seguridad, incluye letras, números y 
+                        caracteres especiales (como ! @ # $ %).
+                    </div>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-success text-center">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                    
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                             <div class="text-danger small mb-1 text-center">
+                                 {{ error }}
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">{{ form.password.label }}</label>
+                            {{ form.password }}
+                        </div>
+
+                        <div class="mb-3 position-relative">
+                            <label class="form-label">{{ form.new_password.label }}</label>
+                            {{ form.new_password }}
+
+                            <small id="passwordStrength" class="form-text"></small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">{{ form.confirm_password.label }}</label>
+                            {{ form.confirm_password }}
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-dark btn-lg">
+                                Actualizar Contraseña
+                            </button>
+                        </div>
+
+                    </form>                    
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const passwordInput = document.getElementById("newPassword");
+    const strengthText = document.getElementById("passwordStrength");
+
+    passwordInput.addEventListener("input", function () {
+        const value = passwordInput.value;
+        let strength = "";
+
+        if (value.length < 6) {
+            strength = "Débil";
+            strengthText.style.color = "red";
+        } else if (value.length < 10) {
+            strength = "Media";
+            strengthText.style.color = "orange";
+        } else {
+            strength = "Fuerte";
+            strengthText.style.color = "green";
+        }
+
+        strengthText.textContent = "Fortaleza: " + strength;
+    });
+});
+</script>
+
+{% endblock %}

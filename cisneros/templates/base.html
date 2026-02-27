@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <title>{% block title %}La Estación Digital | Directorio de Negocios en Cisneros{% endblock %}</title>
+
+    <link rel="manifest" href="{% static 'manifest.json' %}">
+    <meta name="theme-color" content="#800020">
+    <link rel="apple-touch-icon" href="{% static 'img/icon-192.png' %}">
+    <link rel="icon" href="{% static 'img/icon-192.png' %}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- SEO BÁSICO -->
+    <meta name="description" content="{% block meta_description %}Directorio digital de negocios en Cisneros, Antioquia. Encuentra tiendas, restaurantes, servicios y emprendimientos locales en un solo lugar.{% endblock %}">
+
+    <meta name="keywords" content="negocios en Cisneros, directorio Cisneros Antioquia, restaurantes en Cisneros, servicios en Cisneros, comercio local">
+
+    <meta name="author" content="La Estación Digital">
+
+    <!-- CANONICAL -->
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+    <!-- OPEN GRAPH (WhatsApp, Facebook) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{% block og_title %}La Estación Digital{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Descubre y conecta con los negocios locales de Cisneros, Antioquia.{% endblock %}">
+    <meta property="og:image" content="{% static 'img/logo.jpeg' %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+
+    <!-- TWITTER CARD -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}La Estación Digital{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Plataforma digital para impulsar negocios locales en Cisneros.{% endblock %}">
+    <meta name="twitter:image" content="{% static 'img/logo.jpeg' %}">
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="{% static 'img/logo.jpeg' %}">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- CSS propio -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- MENSAJES -->
+    {% if messages %}
+    <div class="toast-container position-fixed top-50 start-50 translate-middle p-3" style="z-index: 9999;">
+        {% for message in messages %}
+        <div class="toast align-items-center text-bg-success border-0 show" role="alert">
+            <div class="d-flex">
+                <div class="toast-body">
+                    {{ message }}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                        data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var toastElList = [].slice.call(document.querySelectorAll('.toast'))
+        toastElList.map(function (toastEl) {
+            return new bootstrap.Toast(toastEl, { delay: 6000 }).show()
+        })
+    });
+    </script>
+    {% endif %}
+
+
+    <!-- NAVBAR -->
+    {% include 'includes/navbar.html' %}
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container-fluid p-0">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    {% include 'includes/footer.html' %}
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const mensaje = document.querySelector(".mensaje-exito");
+
+            if (mensaje) {
+                setTimeout(function() {
+                    mensaje.classList.add("ocultar");
+                }, 3000);
+            }
+        });
+    </script>
+
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        const carousel = document.querySelector('#carouselNegocio');
+
+        if (carousel) {
+            carousel.addEventListener('slide.bs.carousel', function () {
+
+                const videos = document.querySelectorAll('.youtube-video');
+
+                videos.forEach(function(video) {
+                    video.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                });
+
+            });
+        }
+
+    });
+    </script>
+
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        const banner = document.querySelector(".banner-patrocinado");
+        const btnCerrar = document.getElementById("cerrarPatrocinado");
+
+        if (btnCerrar) {
+            btnCerrar.addEventListener("click", function() {
+                banner.style.display = "none";
+            });
+        }
+
+    });
+    </script>
+
+
+
+</body>
+</html>
+
+

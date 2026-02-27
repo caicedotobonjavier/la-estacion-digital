@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ================== BANNER PATROCINADO ================== -->
+
+{% if patrocinado_activo %}
+
+<section class="banner-patrocinado py-1">
+    <div class="container">
+        <div class="card patrocinado-card shadow-sm border-0">
+            <div class="patrocinado-close">
+                <button type="button" class="btn-close" id="cerrarPatrocinado"></button>
+            </div>
+            <div class="row align-items-center g-0">
+
+               <!-- Imagen -->
+                <div class="col-md-3 text-center p-0 p-md-3">
+
+                    {% with foto=patrocinado_activo.negocio.fotos.first %}
+                        <div class="patrocinado-img-container">
+
+                            {% if foto %}
+                                <img src="{{ foto.imagen.url }}" 
+                                    alt="{{ patrocinado_activo.negocio.nombre }}"
+                                    class="patrocinado-img">
+                            {% else %}
+                                <img src="{% static 'img/no-image.png' %}" 
+                                    alt="Sin imagen"
+                                    class="patrocinado-img">
+                            {% endif %}
+
+                        </div>
+                    {% endwith %}
+
+                </div>
+
+                <!-- Contenido -->
+                <div class="col-md-6 p-3">
+                    <span class="badge bg-warning text-dark mb-2">
+                        Patrocinado
+                    </span>
+
+                    <h5 class="mb-1">
+                        {{ patrocinado_activo.negocio.nombre }}
+                    </h5>
+
+                    <p class="mb-2 small text-muted">
+                        {{ patrocinado_activo.negocio.descripcion|safe|truncatewords:20 }}
+                    </p>
+
+                    <a href="{% url 'negocio_app:detalle_negocio' patrocinado_activo.negocio.slug %}" 
+                       class="btn btn-dark btn-sm">
+                        Ver más
+                    </a>
+                </div>
+
+                <!-- Llamado a acción -->
+                <div class="col-md-3 text-center p-3 border-start">
+                    <p class="mb-2 fw-bold">
+                        ¿Quieres aparecer aquí?
+                    </p>
+
+                    <a href="{% url 'contacto_app:contacto' %}" class="btn btn-outline-warning btn-sm">
+                        Publicitar mi negocio
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endif %}
+
+
+<section class="hero text-white text-center"
+    style="background-image: url('{% static 'img/hero.jpg' %}');">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+
+        <!-- TÍTULO -->
+        <h1 class="mb-3">La Estación Digital</h1>
+        <p>Todo lo que buscas, a un clic de distancia</p>
+
+        <!-- BUSCADOR -->
+        <div class="search-box mx-auto mt-4 position-relative">
+
+            <form method="GET" action="{% url 'negocio_app:inicio' %}">
+                <div class="input-group">
+
+                    <input type="text"
+                           id="searchInput"
+                           name="q"
+                           class="form-control"
+                           placeholder="Busca negocios por nombre o categoria..."
+                           autocomplete="off">
+
+                    <button class="btn btn-search" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+
+                </div>
+            </form>
+
+            <!-- RESULTADOS -->
+            <div id="searchResults" class="search-results"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================== ESTADÍSTICAS ================== -->
+
+<section class="estadisticas py-5 text-center">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-4 mb-4">
+                <div class="stat-card">
+                    <h2 class="counter" data-target="{{ total_negocios }}">0</h2>
+                    <p>Negocios Registrados</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="stat-card">
+                    <h2 class="counter" data-target="{{ total_categorias }}">0</h2>
+                    <p>Categorías</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="stat-card">
+                    <h2 class="counter" data-target="{{ total_visitas }}">0</h2>
+                    <p>Visitas Totales</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================== SCRIPT AUTOCOMPLETE ================== -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const input = document.getElementById("searchInput");
+    const resultsBox = document.getElementById("searchResults");
+
+    input.addEventListener("keyup", function () {
+        const query = input.value;
+
+        if (query.length < 2) {
+            resultsBox.innerHTML = "";
+            return;
+        }
+
+        fetch(`/buscar-ajax/?q=${query}`)
+            .then(response => response.json())
+            .then(data => {
+
+                resultsBox.innerHTML = "";
+
+                if (data.length === 0) {
+                    resultsBox.innerHTML = "<div class='result-item'>No encontrado</div>";
+                    return;
+                }
+
+                data.forEach(item => {
+                    const div = document.createElement("div");
+                    div.classList.add("result-item");
+                    div.innerHTML = `<a href="${item.url}">${item.nombre}</a>`;
+                    resultsBox.appendChild(div);
+                });
+            });
+    });
+
+    // Cerrar resultados si se hace click fuera
+    document.addEventListener("click", function(e) {
+        if (!e.target.closest(".search-box")) {
+            resultsBox.innerHTML = "";
+        }
+    });
+
+});
+</script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const counters = document.querySelectorAll(".counter");
+    const speed = 200; 
+
+    const startCounter = (counter) => {
+        const target = +counter.getAttribute("data-target");
+        let count = 0;
+
+        const increment = target / speed;
+
+        const updateCount = () => {
+            if (count < target) {
+                count += increment;
+                counter.innerText = Math.ceil(count);
+                setTimeout(updateCount, 10);
+            } else {
+                counter.innerText = target + "+";
+            }
+        };
+
+        updateCount();
+    };
+
+    // Detectar cuando la sección entra en pantalla
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counter = entry.target;
+                startCounter(counter);
+                observer.unobserve(counter);
+            }
+        });
+    }, {
+        threshold: 0.5
+    });
+
+    counters.forEach(counter => {
+        observer.observe(counter);
+    });
+
+});
+</script>
+
+
+{% endblock %}

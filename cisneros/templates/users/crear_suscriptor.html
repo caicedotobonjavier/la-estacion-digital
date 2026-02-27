@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="suscripcion-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+
+                <div class="card shadow-lg border-0 rounded-4 suscripcion-card">
+                    <div class="card-body p-5">
+
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold">Suscríbete a Nuestra Comunidad</h2>
+                            <p class="text-muted">
+                                Recibe promociones exclusivas, participa en sorteos y mantente al día con nuestras novedades.
+                            </p>
+                        </div>
+
+                        <!-- ERRORES GENERALES -->
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <form method="POST" novalidate>
+                            {% csrf_token %}
+
+                            <!-- EMAIL -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">
+                                    Correo <span class="text-danger">*</span>
+                                </label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.email.errors.0 }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- NOMBRES -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">
+                                    Nombre <span class="text-danger">*</span>
+                                </label>
+                                {{ form.nombres }}
+                                {% if form.nombres.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.nombres.errors.0 }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- APELLIDOS -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">
+                                    Apellido <span class="text-danger">*</span>
+                                </label>
+                                {{ form.apellidos }}
+                                {% if form.apellidos.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.apellidos.errors.0 }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- TELEFONO -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">
+                                    Telefono <span class="text-danger">*</span>
+                                </label>
+                                {{ form.telefono }}
+                                {% if form.telefono.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.telefono.errors.0 }}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <hr class="my-4">
+
+                            <p class="fw-semibold mb-2">Deseo recibir:</p>
+
+                            <div class="form-check mb-2">
+                                {{ form.recibir_promociones }}
+                                <label class="form-check-label">
+                                    Promociones especiales
+                                </label>
+                            </div>
+
+                            <div class="form-check mb-2">
+                                {{ form.recibir_sorteos }}
+                                <label class="form-check-label">
+                                    Información sobre sorteos
+                                </label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                {{ form.recibir_novedades }}
+                                <label class="form-check-label">
+                                    Novedades y noticias
+                                </label>
+                            </div>
+
+                            <div class="alert alert-light small text-muted">
+                                Al suscribirme autorizo el tratamiento de mis datos personales
+                                para recibir comunicaciones comerciales, promociones y novedades
+                                relacionadas con la plataforma.
+                            </div>
+
+
+                             <!-- INFORMACIÓN DE CONTRASEÑA -->
+                            <div class="alert alert-info small mt-3">
+                                <i class="bi bi-info-circle-fill me-2"></i>
+                                <strong>Importante:</strong> Al registrarte, tu contraseña temporal será <strong>123456789</strong>. 
+                                Podrás iniciar sesión con ella y cambiarla por una nueva cuando desees.
+                            </div>
+
+
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg rounded-pill">
+                                    Suscribirme
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+{% endblock %}
